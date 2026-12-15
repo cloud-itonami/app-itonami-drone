@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-drone
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.dronefleetoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-drone")
+  (:iri-base "https://itonami.cloud/ns/drone-fleet-operations#")
+
+  (class :drone-fleet-operations/DroneAirframe
+    (:extends [:kotoba/Resource])
+    (:implements [:drone-fleet-operations/DomainGovernedArtifact])
+    (:primary-key :drone-fleet-operations/entityId)
+    (:required [:drone-fleet-operations/entityId :drone-fleet-operations/serialNumber :drone-fleet-operations/airframeClass :drone-fleet-operations/maxPayloadKg :drone-fleet-operations/batteryCycleCount :drone-fleet-operations/isAirworthy :drone-fleet-operations/lastInspectionAt])
+    (:invariant "An airframe must have isAirworthy=true and a lastInspectionAt within 90 days to be assignable to any mission.")
+    (:meaning "Authoritative registry of all drone airframes with airworthiness gating."))
+
+  (class :drone-fleet-operations/FlightMission
+    (:extends [:kotoba/Resource])
+    (:implements [:drone-fleet-operations/DomainGovernedArtifact])
+    (:primary-key :drone-fleet-operations/entityId)
+    (:required [:drone-fleet-operations/entityId :drone-fleet-operations/missionCode :drone-fleet-operations/plannedStartAt :drone-fleet-operations/plannedEndAt :drone-fleet-operations/waypointCount :drone-fleet-operations/totalDistanceKm :drone-fleet-operations/missionStatus])
+    (:invariant "A mission's totalDistanceKm must not exceed the assigned airframe's maximum endurance, and no waypoint may fall within an active GeofenceZon")
+    (:meaning "Plans and validates flight missions against geofence constraints and airframe capabilities."))
+
+  (class :drone-fleet-operations/TelemetryFrame
+    (:extends [:kotoba/Resource])
+    (:implements [:drone-fleet-operations/DomainGovernedArtifact])
+    (:primary-key :drone-fleet-operations/entityId)
+    (:required [:drone-fleet-operations/entityId :drone-fleet-operations/frameSequence :drone-fleet-operations/latitudeDeg :drone-fleet-operations/longitudeDeg :drone-fleet-operations/altitudeMeters :drone-fleet-operations/headingDeg :drone-fleet-operations/batteryVoltageV])
+    (:invariant "Telemetry frames must arrive in strictly increasing frameSequence order per airframe; out-of-order frames are rejected and logged.")
+    (:meaning "Receives, validates, and stores MAVLink telemetry frames from airframes in flight."))
+
+  (class :drone-fleet-operations/GeofenceZone
+    (:extends [:kotoba/Resource])
+    (:implements [:drone-fleet-operations/DomainGovernedArtifact])
+    (:primary-key :drone-fleet-operations/entityId)
+    (:required [:drone-fleet-operations/entityId :drone-fleet-operations/zoneName :drone-fleet-operations/zoneType :drone-fleet-operations/centerLatDeg :drone-fleet-operations/centerLonDeg :drone-fleet-operations/radiusMeters :drone-fleet-operations/isActive])
+    (:invariant "A geofence breach increments the FlightSession geofenceBreachCount and triggers an automatic abort if the zone type is no-fly.")
+    (:meaning "Evaluates geofence zones against live telemetry to detect and escalate breaches."))
+
+  (class :drone-fleet-operations/OperatorStation
+    (:extends [:kotoba/Resource])
+    (:implements [:drone-fleet-operations/DomainGovernedArtifact])
+    (:primary-key :drone-fleet-operations/entityId)
+    (:required [:drone-fleet-operations/entityId :drone-fleet-operations/operatorId :drone-fleet-operations/stationName :drone-fleet-operations/certificationLevel :drone-fleet-operations/activeHours :drone-fleet-operations/isOnDuty :drone-fleet-operations/lastHeartbeatAt])
+    (:invariant "An OperatorStation with isOnDuty=false must not have any active FlightSession linked to it.")
+    (:meaning "Manages operator station assignments, duty rosters, and heartbeat monitoring."))
+
+  (class :drone-fleet-operations/FlightSession
+    (:extends [:kotoba/Resource])
+    (:implements [:drone-fleet-operations/DomainGovernedArtifact])
+    (:primary-key :drone-fleet-operations/entityId)
+    (:required [:drone-fleet-operations/entityId :drone-fleet-operations/sessionCode :drone-fleet-operations/launchedAt :drone-fleet-operations/landedAt :drone-fleet-operations/telemetryFrameCount :drone-fleet-operations/geofenceBreachCount :drone-fleet-operations/outcome])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A runtime session binding an airframe to a mission, aggregating telemetry frames and recording session outcomes."))
+
+  (relation :drone-fleet-operations/assignedToAirframe
+    (:from :drone-fleet-operations/FlightMission)
+    (:to :drone-fleet-operations/DroneAirframe)
+    (:foreign-key :drone-fleet-operations/entityId))
+
+  (relation :drone-fleet-operations/telemetryFromAirframe
+    (:from :drone-fleet-operations/TelemetryFrame)
+    (:to :drone-fleet-operations/DroneAirframe)
+    (:foreign-key :drone-fleet-operations/entityId))
+
+  (relation :drone-fleet-operations/constrainedByGeofence
+    (:from :drone-fleet-operations/FlightMission)
+    (:to :drone-fleet-operations/GeofenceZone)
+    (:foreign-key :drone-fleet-operations/entityId))
+
+  (relation :drone-fleet-operations/operatedByStation
+    (:from :drone-fleet-operations/FlightSession)
+    (:to :drone-fleet-operations/OperatorStation)
+    (:foreign-key :drone-fleet-operations/entityId))
+
+  (relation :drone-fleet-operations/sessionForMission
+    (:from :drone-fleet-operations/FlightSession)
+    (:to :drone-fleet-operations/FlightMission)
+    (:foreign-key :drone-fleet-operations/entityId))
+
+  (action :drone-fleet-operations/register-airframe
+    (:target :drone-fleet-operations/DroneAirframe)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new drone airframe into the fleet with serial number, airframe class, and initial airworthiness status."))
+
+  (action :drone-fleet-operations/launch-flight-mission
+    (:target :drone-fleet-operations/FlightMission)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a planned mission to active status, assigning an airframe and initiating a flight session."))
+
+  (action :drone-fleet-operations/ingest-telemetry-frame
+    (:target :drone-fleet-operations/TelemetryFrame)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a single MAVLink telemetry frame from an airframe, validating sequence continuity and geofence containment."))
+
+  (action :drone-fleet-operations/activate-geofence-zone
+    (:target :drone-fleet-operations/GeofenceZone)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates a geofence zone, enforcing it against all currently active missions and airframes."))
+
+  (action :drone-fleet-operations/close-flight-session
+    (:target :drone-fleet-operations/FlightSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a flight session as landed, computes outcome, and aggregates telemetry and breach counts."))
+
+  (action :drone-fleet-operations/certify-operator-station
+    (:target :drone-fleet-operations/OperatorStation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates an operator station's certification level and resets the on-duty flag."))
+
+)
