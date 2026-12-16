@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace certifyOperatorStation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    activeHours: {
-      displayName: 'ActiveHours';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
     certificationLevel: {
       displayName: 'CertificationLevel';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    certificationTimestamp: {
+      displayName: 'CertificationTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,22 +59,34 @@ export namespace certifyOperatorStation {
       nullable: false;
       type: 'string';
     };
-    isOnDuty: {
-      displayName: 'IsOnDuty';
+    isCertified: {
+      displayName: 'IsCertified';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    lastHeartbeatAt: {
-      displayName: 'LastHeartbeatAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    operatorId: {
-      displayName: 'OperatorId';
+    locationLatitude: {
+      displayName: 'LocationLatitude';
       multiplicity: false;
       nullable: false;
+      type: 'double';
+    };
+    locationLongitude: {
+      displayName: 'LocationLongitude';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     stationName: {
@@ -92,12 +110,14 @@ export namespace certifyOperatorStation {
   };
 
   /**
-   * Updates an operator station's certification level and resets the on-duty flag.
+   * Certifies an operator station at the specified certification level, updating the isCertified flag and recording the certification timestamp.
    */
   export interface Params {
-    readonly activeHours?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly certificationLevel: ActionParam.PrimitiveType<'string'>;
+
+    readonly certificationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,11 +129,15 @@ export namespace certifyOperatorStation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isOnDuty?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isCertified?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastHeartbeatAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly locationLatitude: ActionParam.PrimitiveType<'double'>;
 
-    readonly operatorId: ActionParam.PrimitiveType<'string'>;
+    readonly locationLongitude?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly stationName: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +149,7 @@ export namespace certifyOperatorStation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates an operator station's certification level and resets the on-duty flag.
+     * Certifies an operator station at the specified certification level, updating the isCertified flag and recording the certification timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: certifyOperatorStation.Params,
@@ -140,22 +164,25 @@ export namespace certifyOperatorStation {
 }
 
 /**
- * Updates an operator station's certification level and resets the on-duty flag.
+ * Certifies an operator station at the specified certification level, updating the isCertified flag and recording the certification timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} [activeHours]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} certificationLevel
+ * @param {ActionParam.PrimitiveType<"timestamp">} [certificationTimestamp]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isOnDuty]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastHeartbeatAt]
- * @param {ActionParam.PrimitiveType<"string">} operatorId
+ * @param {ActionParam.PrimitiveType<"boolean">} [isCertified]
+ * @param {ActionParam.PrimitiveType<"double">} locationLatitude
+ * @param {ActionParam.PrimitiveType<"double">} [locationLongitude]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} stationName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace certifyOperatorStation {
 export interface certifyOperatorStation extends ActionDefinition<certifyOperatorStation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'certifyOperatorStation';
-    description: "Updates an operator station's certification level and resets the on-duty flag.";
+    description: 'Certifies an operator station at the specified certification level, updating the isCertified flag and recording the certification timestamp.';
     displayName: 'Certify Operator Station';
     modifiedEntities: {
       OperatorStation: {

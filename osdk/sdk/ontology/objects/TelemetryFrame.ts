@@ -18,18 +18,21 @@ import type {
 export namespace TelemetryFrame {
   export type PropertyKeys =
     | 'altitudeMeters'
-    | 'batteryVoltageV'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'frameSequence'
+    | 'frameSequenceNumber'
     | 'governanceStatus'
-    | 'headingDeg'
-    | 'latitudeDeg'
-    | 'longitudeDeg'
+    | 'headingDegrees'
+    | 'ingestionTimestamp'
+    | 'isFrameValid'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'velocityMetersPerSecond';
 
   export interface Links {
     readonly telemetryFrames: DroneAirframe.ObjectSet;
@@ -45,9 +48,9 @@ export namespace TelemetryFrame {
     /**
      *   property status: active
      *
-     *   display name: 'BatteryVoltageV'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batteryVoltageV: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,9 +78,9 @@ export namespace TelemetryFrame {
     /**
      *   property status: active
      *
-     *   display name: 'FrameSequence'
+     *   display name: 'FrameSequenceNumber'
      */
-    readonly frameSequence: $PropType['integer'] | undefined;
+    readonly frameSequenceNumber: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +90,33 @@ export namespace TelemetryFrame {
     /**
      *   property status: active
      *
-     *   display name: 'HeadingDeg'
+     *   display name: 'HeadingDegrees'
      */
-    readonly headingDeg: $PropType['double'] | undefined;
+    readonly headingDegrees: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LatitudeDeg'
+     *   display name: 'IngestionTimestamp'
      */
-    readonly latitudeDeg: $PropType['double'] | undefined;
+    readonly ingestionTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LongitudeDeg'
+     *   display name: 'IsFrameValid'
      */
-    readonly longitudeDeg: $PropType['double'] | undefined;
+    readonly isFrameValid: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,6 +129,12 @@ export namespace TelemetryFrame {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VelocityMetersPerSecond'
+     */
+    readonly velocityMetersPerSecond: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,7 +165,7 @@ export interface TelemetryFrame extends $ObjectTypeDefinition {
     strictProps: TelemetryFrame.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TelemetryFrame';
-    description: 'A single MAVLink telemetry frame ingested from an airframe during flight, carrying position, attitude, and system state.';
+    description: 'A single ingested telemetry data frame from a drone airframe, containing sensor readings and flight state snapshots.';
     displayName: 'Telemetry Frame';
     icon: {
       type: 'blueprint';
@@ -153,10 +174,10 @@ export interface TelemetryFrame extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       telemetryFrames: $ObjectMetadata.Link<DroneAirframe, true>;
@@ -174,9 +195,9 @@ export interface TelemetryFrame extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BatteryVoltageV'
+       *   display name: 'CanonicalTargetId'
        */
-      batteryVoltageV: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,9 +225,9 @@ export interface TelemetryFrame extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FrameSequence'
+       *   display name: 'FrameSequenceNumber'
        */
-      frameSequence: $PropertyDef<'integer', 'nullable', 'single'>;
+      frameSequenceNumber: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +237,33 @@ export interface TelemetryFrame extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HeadingDeg'
+       *   display name: 'HeadingDegrees'
        */
-      headingDeg: $PropertyDef<'double', 'nullable', 'single'>;
+      headingDegrees: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LatitudeDeg'
+       *   display name: 'IngestionTimestamp'
        */
-      latitudeDeg: $PropertyDef<'double', 'nullable', 'single'>;
+      ingestionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LongitudeDeg'
+       *   display name: 'IsFrameValid'
        */
-      longitudeDeg: $PropertyDef<'double', 'nullable', 'single'>;
+      isFrameValid: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,6 +276,12 @@ export interface TelemetryFrame extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VelocityMetersPerSecond'
+       */
+      velocityMetersPerSecond: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.TelemetryFrame';
     status: 'ACTIVE';

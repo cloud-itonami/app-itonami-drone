@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FlightMission } from './FlightMission.js';
 import type { TelemetryFrame } from './TelemetryFrame.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,22 +20,27 @@ import type {
 
 export namespace DroneAirframe {
   export type PropertyKeys =
-    | 'airframeClass'
-    | 'batteryCycleCount'
+    | 'airframeModel'
+    | 'batteryCapacityMah'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAirworthy'
-    | 'lastInspectionAt'
-    | 'maxPayloadKg'
+    | 'lastMaintenanceTimestamp'
+    | 'maxFlightAltitudeMeters'
+    | 'ontologyVerificationState'
+    | 'registrationStatus'
+    | 'repositoryAnchorId'
     | 'serialNumber'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedMissionRecords: $SingleLinkAccessor<FlightMission>;
+    readonly assignedMission: $SingleLinkAccessor<FlightMission>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly sourceAirframe: $SingleLinkAccessor<TelemetryFrame>;
   }
 
@@ -41,15 +48,21 @@ export namespace DroneAirframe {
     /**
      *   property status: active
      *
-     *   display name: 'AirframeClass'
+     *   display name: 'AirframeModel'
      */
-    readonly airframeClass: $PropType['string'] | undefined;
+    readonly airframeModel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatteryCycleCount'
+     *   display name: 'BatteryCapacityMah'
      */
-    readonly batteryCycleCount: $PropType['integer'] | undefined;
+    readonly batteryCapacityMah: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,21 +96,33 @@ export namespace DroneAirframe {
     /**
      *   property status: active
      *
-     *   display name: 'IsAirworthy'
+     *   display name: 'LastMaintenanceTimestamp'
      */
-    readonly isAirworthy: $PropType['boolean'] | undefined;
+    readonly lastMaintenanceTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInspectionAt'
+     *   display name: 'MaxFlightAltitudeMeters'
      */
-    readonly lastInspectionAt: $PropType['timestamp'] | undefined;
+    readonly maxFlightAltitudeMeters: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaxPayloadKg'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly maxPayloadKg: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationStatus'
+     */
+    readonly registrationStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +171,7 @@ export interface DroneAirframe extends $ObjectTypeDefinition {
     strictProps: DroneAirframe.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DroneAirframe';
-    description: 'A registered physical drone unit in the fleet, identified by serial and airframe class.';
+    description: 'A registered physical drone unit in the fleet, tracked from registration through maintenance cycles to decommission.';
     displayName: 'Drone Airframe';
     icon: {
       type: 'blueprint';
@@ -155,13 +180,15 @@ export interface DroneAirframe extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedMissionRecords: $ObjectMetadata.Link<FlightMission, false>;
+      assignedMission: $ObjectMetadata.Link<FlightMission, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       sourceAirframe: $ObjectMetadata.Link<TelemetryFrame, false>;
     };
     pluralDisplayName: '';
@@ -171,15 +198,21 @@ export interface DroneAirframe extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AirframeClass'
+       *   display name: 'AirframeModel'
        */
-      airframeClass: $PropertyDef<'string', 'nullable', 'single'>;
+      airframeModel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatteryCycleCount'
+       *   display name: 'BatteryCapacityMah'
        */
-      batteryCycleCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      batteryCapacityMah: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,21 +246,33 @@ export interface DroneAirframe extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAirworthy'
+       *   display name: 'LastMaintenanceTimestamp'
        */
-      isAirworthy: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastMaintenanceTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInspectionAt'
+       *   display name: 'MaxFlightAltitudeMeters'
        */
-      lastInspectionAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      maxFlightAltitudeMeters: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxPayloadKg'
+       *   display name: 'OntologyVerificationState'
        */
-      maxPayloadKg: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationStatus'
+       */
+      registrationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

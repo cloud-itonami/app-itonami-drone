@@ -16,6 +16,8 @@ export {
   FlightMission,
   FlightSession,
   GeofenceZone,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   OperatorStation,
   TelemetryFrame,
 } from './ontology/objects.js';

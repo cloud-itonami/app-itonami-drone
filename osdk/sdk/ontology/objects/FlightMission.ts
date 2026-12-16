@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DroneAirframe } from './DroneAirframe.js';
-import type { GeofenceZone } from './GeofenceZone.js';
 import type { FlightSession } from './FlightSession.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,27 +18,34 @@ import type {
 
 export namespace FlightMission {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'missionCode'
-    | 'missionStatus'
-    | 'plannedEndAt'
-    | 'plannedStartAt'
-    | 'totalDistanceKm'
+    | 'missionName'
+    | 'missionStartTimestamp'
+    | 'missionType'
+    | 'ontologyVerificationState'
+    | 'plannedWaypointCount'
+    | 'repositoryAnchorId'
+    | 'totalDistanceMeters'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'waypointCount';
+    | 'validationDigest';
 
   export interface Links {
     readonly assignedMissions: DroneAirframe.ObjectSet;
-    readonly constrainingGeofences: GeofenceZone.ObjectSet;
     readonly parentMission: $SingleLinkAccessor<FlightSession>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,33 +79,45 @@ export namespace FlightMission {
     /**
      *   property status: active
      *
-     *   display name: 'MissionCode'
+     *   display name: 'MissionName'
      */
-    readonly missionCode: $PropType['string'] | undefined;
+    readonly missionName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MissionStatus'
+     *   display name: 'MissionStartTimestamp'
      */
-    readonly missionStatus: $PropType['string'] | undefined;
+    readonly missionStartTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlannedEndAt'
+     *   display name: 'MissionType'
      */
-    readonly plannedEndAt: $PropType['timestamp'] | undefined;
+    readonly missionType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlannedStartAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly plannedStartAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalDistanceKm'
+     *   display name: 'PlannedWaypointCount'
      */
-    readonly totalDistanceKm: $PropType['double'] | undefined;
+    readonly plannedWaypointCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalDistanceMeters'
+     */
+    readonly totalDistanceMeters: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -112,12 +130,6 @@ export namespace FlightMission {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WaypointCount'
-     */
-    readonly waypointCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -148,7 +160,7 @@ export interface FlightMission extends $ObjectTypeDefinition {
     strictProps: FlightMission.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FlightMission';
-    description: 'A planned or executed flight mission assigned to one or more airframes, containing waypoints and operational constraints.';
+    description: 'A planned autonomous flight mission with waypoints, payload specifications, and execution mode governance.';
     displayName: 'Flight Mission';
     icon: {
       type: 'blueprint';
@@ -157,20 +169,25 @@ export interface FlightMission extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       assignedMissions: $ObjectMetadata.Link<DroneAirframe, true>;
-      constrainingGeofences: $ObjectMetadata.Link<GeofenceZone, true>;
       parentMission: $ObjectMetadata.Link<FlightSession, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +221,45 @@ export interface FlightMission extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MissionCode'
+       *   display name: 'MissionName'
        */
-      missionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      missionName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MissionStatus'
+       *   display name: 'MissionStartTimestamp'
        */
-      missionStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      missionStartTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlannedEndAt'
+       *   display name: 'MissionType'
        */
-      plannedEndAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      missionType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlannedStartAt'
+       *   display name: 'OntologyVerificationState'
        */
-      plannedStartAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalDistanceKm'
+       *   display name: 'PlannedWaypointCount'
        */
-      totalDistanceKm: $PropertyDef<'double', 'nullable', 'single'>;
+      plannedWaypointCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalDistanceMeters'
+       */
+      totalDistanceMeters: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,12 +272,6 @@ export interface FlightMission extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WaypointCount'
-       */
-      waypointCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.FlightMission';
     status: 'ACTIVE';

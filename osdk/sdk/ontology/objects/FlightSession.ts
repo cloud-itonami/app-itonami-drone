@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { OperatorStation } from './OperatorStation.js';
+import type { GeofenceZone } from './GeofenceZone.js';
 import type { FlightMission } from './FlightMission.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,32 +19,60 @@ import type {
 
 export namespace FlightSession {
   export type PropertyKeys =
+    | 'batteryRemainingPercent'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'currentAltitudeMeters'
+    | 'currentSpeedMetersPerSecond'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'geofenceBreachCount'
     | 'governanceStatus'
-    | 'landedAt'
-    | 'launchedAt'
-    | 'outcome'
-    | 'sessionCode'
-    | 'telemetryFrameCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sessionEndTimestamp'
+    | 'sessionStartTimestamp'
+    | 'sessionStatus'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly flightSessions: FlightMission.ObjectSet;
-    readonly operatedSessions: OperatorStation.ObjectSet;
+    readonly managedSessions: OperatorStation.ObjectSet;
+    readonly monitoredSessions: GeofenceZone.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'BatteryRemainingPercent'
+     */
+    readonly batteryRemainingPercent: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CurrentAltitudeMeters'
+     */
+    readonly currentAltitudeMeters: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CurrentSpeedMetersPerSecond'
+     */
+    readonly currentSpeedMetersPerSecond: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -65,45 +94,39 @@ export namespace FlightSession {
     /**
      *   property status: active
      *
-     *   display name: 'GeofenceBreachCount'
-     */
-    readonly geofenceBreachCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LandedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly landedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LaunchedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly launchedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Outcome'
+     *   display name: 'SessionEndTimestamp'
      */
-    readonly outcome: $PropType['string'] | undefined;
+    readonly sessionEndTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionCode'
+     *   display name: 'SessionStartTimestamp'
      */
-    readonly sessionCode: $PropType['string'] | undefined;
+    readonly sessionStartTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TelemetryFrameCount'
+     *   display name: 'SessionStatus'
      */
-    readonly telemetryFrameCount: $PropType['integer'] | undefined;
+    readonly sessionStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +169,7 @@ export interface FlightSession extends $ObjectTypeDefinition {
     strictProps: FlightSession.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FlightSession';
-    description: 'A runtime session binding an airframe to a mission, aggregating telemetry frames and recording session outcomes.';
+    description: 'An active or completed flight session linking a mission to a specific airframe, capturing real-time operational state.';
     displayName: 'Flight Session';
     icon: {
       type: 'blueprint';
@@ -155,14 +178,15 @@ export interface FlightSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       flightSessions: $ObjectMetadata.Link<FlightMission, true>;
-      operatedSessions: $ObjectMetadata.Link<OperatorStation, true>;
+      managedSessions: $ObjectMetadata.Link<OperatorStation, true>;
+      monitoredSessions: $ObjectMetadata.Link<GeofenceZone, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,9 +195,33 @@ export interface FlightSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'BatteryRemainingPercent'
+       */
+      batteryRemainingPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CurrentAltitudeMeters'
+       */
+      currentAltitudeMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CurrentSpeedMetersPerSecond'
+       */
+      currentSpeedMetersPerSecond: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,45 +243,39 @@ export interface FlightSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GeofenceBreachCount'
-       */
-      geofenceBreachCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LandedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      landedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LaunchedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      launchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Outcome'
+       *   display name: 'SessionEndTimestamp'
        */
-      outcome: $PropertyDef<'string', 'nullable', 'single'>;
+      sessionEndTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionCode'
+       *   display name: 'SessionStartTimestamp'
        */
-      sessionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      sessionStartTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TelemetryFrameCount'
+       *   display name: 'SessionStatus'
        */
-      telemetryFrameCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      sessionStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-drone under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,22 +128,25 @@ export const objDroneAirframe = defineObject({
   apiName: "DroneAirframe",
   displayName: "Drone Airframe",
   pluralDisplayName: "Drone Airframes",
-  description: "A registered physical drone unit in the fleet, identified by serial and airframe class.",
+  description: "A registered physical drone unit in the fleet, tracked from registration through maintenance cycles to decommission.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    airframeModel: str(),
     serialNumber: str(),
-    airframeClass: str(),
-    maxPayloadKg: dbl(),
-    batteryCycleCount: int(),
-    isAirworthy: bool(),
-    lastInspectionAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    registrationStatus: str(),
+    maxFlightAltitudeMeters: dbl(),
+    batteryCapacityMah: int(),
+    lastMaintenanceTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,97 +156,24 @@ export const objFlightMission = defineObject({
   apiName: "FlightMission",
   displayName: "Flight Mission",
   pluralDisplayName: "Flight Missions",
-  description: "A planned or executed flight mission assigned to one or more airframes, containing waypoints and operational constraints.",
+  description: "A planned autonomous flight mission with waypoints, payload specifications, and execution mode governance.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    missionCode: str(),
-    plannedStartAt: ts(),
-    plannedEndAt: ts(),
-    waypointCount: int(),
-    totalDistanceKm: dbl(),
-    missionStatus: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objTelemetryFrame = defineObject({
-  apiName: "TelemetryFrame",
-  displayName: "Telemetry Frame",
-  pluralDisplayName: "Telemetry Frames",
-  description: "A single MAVLink telemetry frame ingested from an airframe during flight, carrying position, attitude, and system state.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    frameSequence: int(),
-    latitudeDeg: dbl(),
-    longitudeDeg: dbl(),
-    altitudeMeters: dbl(),
-    headingDeg: dbl(),
-    batteryVoltageV: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objGeofenceZone = defineObject({
-  apiName: "GeofenceZone",
-  displayName: "Geofence Zone",
-  pluralDisplayName: "Geofence Zones",
-  description: "A polygonal or circular no-fly zone that constrains mission planning and triggers automatic abort if breached.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    zoneName: str(),
-    zoneType: str(),
-    centerLatDeg: dbl(),
-    centerLonDeg: dbl(),
-    radiusMeters: dbl(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objOperatorStation = defineObject({
-  apiName: "OperatorStation",
-  displayName: "Operator Station",
-  pluralDisplayName: "Operator Stations",
-  description: "A ground control station or operator profile responsible for monitoring and commanding one or more airframes.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    operatorId: str(),
-    stationName: str(),
-    certificationLevel: str(),
-    activeHours: int(),
-    isOnDuty: bool(),
-    lastHeartbeatAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    missionName: str(),
+    missionType: str(),
+    plannedWaypointCount: int(),
+    totalDistanceMeters: dbl(),
+    missionStartTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -209,29 +183,116 @@ export const objFlightSession = defineObject({
   apiName: "FlightSession",
   displayName: "Flight Session",
   pluralDisplayName: "Flight Sessions",
-  description: "A runtime session binding an airframe to a mission, aggregating telemetry frames and recording session outcomes.",
+  description: "An active or completed flight session linking a mission to a specific airframe, capturing real-time operational state.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    sessionCode: str(),
-    launchedAt: ts(),
-    landedAt: ts(),
-    telemetryFrameCount: int(),
-    geofenceBreachCount: int(),
-    outcome: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    sessionStatus: str(),
+    currentAltitudeMeters: dbl(),
+    currentSpeedMetersPerSecond: dbl(),
+    batteryRemainingPercent: dbl(),
+    sessionStartTimestamp: ts(),
+    sessionEndTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkAssignedToAirframe = defineLink({
-  apiName: "assignedToAirframe",
+export const objGeofenceZone = defineObject({
+  apiName: "GeofenceZone",
+  displayName: "Geofence Zone",
+  pluralDisplayName: "Geofence Zones",
+  description: "A defined geographic boundary that restricts or permits drone flight operations within a specified airspace volume.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    zoneName: str(),
+    zoneType: str(),
+    centerLatitude: dbl(),
+    centerLongitude: dbl(),
+    radiusMeters: dbl(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objOperatorStation = defineObject({
+  apiName: "OperatorStation",
+  displayName: "Operator Station",
+  pluralDisplayName: "Operator Stations",
+  description: "A certified ground control station from which drone operations are monitored and commanded.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    stationName: str(),
+    certificationLevel: str(),
+    locationLatitude: dbl(),
+    locationLongitude: dbl(),
+    isCertified: bool(),
+    certificationTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objTelemetryFrame = defineObject({
+  apiName: "TelemetryFrame",
+  displayName: "Telemetry Frame",
+  pluralDisplayName: "Telemetry Frames",
+  description: "A single ingested telemetry data frame from a drone airframe, containing sensor readings and flight state snapshots.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    frameSequenceNumber: int(),
+    ingestionTimestamp: ts(),
+    altitudeMeters: dbl(),
+    headingDegrees: dbl(),
+    velocityMetersPerSecond: dbl(),
+    isFrameValid: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkAssignedAirframe = defineLink({
+  apiName: "assignedAirframe",
   one: {
     object: objFlightMission,
     metadata: {
@@ -244,9 +305,55 @@ export const linkAssignedToAirframe = defineLink({
   toMany: {
     object: objDroneAirframe,
     metadata: {
-      apiName: "assignedMissionRecords",
-      displayName: "assignedMissionRecords",
-      pluralDisplayName: "assignedMissionRecords",
+      apiName: "assignedMission",
+      displayName: "assignedMission",
+      pluralDisplayName: "assignedMission",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkOperatedByStation = defineLink({
+  apiName: "operatedByStation",
+  one: {
+    object: objFlightSession,
+    metadata: {
+      apiName: "managedSessions",
+      displayName: "managedSessions",
+      pluralDisplayName: "managedSessions",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objOperatorStation,
+    metadata: {
+      apiName: "operatingStation",
+      displayName: "operatingStation",
+      pluralDisplayName: "operatingStation",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkMonitoredByGeofence = defineLink({
+  apiName: "monitoredByGeofence",
+  one: {
+    object: objFlightSession,
+    metadata: {
+      apiName: "monitoredSessions",
+      displayName: "monitoredSessions",
+      pluralDisplayName: "monitoredSessions",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objGeofenceZone,
+    metadata: {
+      apiName: "monitoringZone",
+      displayName: "monitoringZone",
+      pluralDisplayName: "monitoringZone",
       visibility: "NORMAL",
     },
   },
@@ -276,52 +383,6 @@ export const linkTelemetryFromAirframe = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkConstrainedByGeofence = defineLink({
-  apiName: "constrainedByGeofence",
-  one: {
-    object: objFlightMission,
-    metadata: {
-      apiName: "constrainingGeofences",
-      displayName: "constrainingGeofences",
-      pluralDisplayName: "constrainingGeofences",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objGeofenceZone,
-    metadata: {
-      apiName: "constrainedMissionRecords",
-      displayName: "constrainedMissionRecords",
-      pluralDisplayName: "constrainedMissionRecords",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkOperatedByStation = defineLink({
-  apiName: "operatedByStation",
-  one: {
-    object: objFlightSession,
-    metadata: {
-      apiName: "operatedSessions",
-      displayName: "operatedSessions",
-      pluralDisplayName: "operatedSessions",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objOperatorStation,
-    metadata: {
-      apiName: "operatingStation",
-      displayName: "operatingStation",
-      pluralDisplayName: "operatingStation",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
 export const linkSessionForMission = defineLink({
   apiName: "sessionForMission",
   one: {
@@ -345,17 +406,63 @@ export const linkSessionForMission = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "droneOperationsToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "droneOperationsGovernedRecords",
+      displayName: "droneOperationsGovernedRecords",
+      pluralDisplayName: "droneOperationsGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objDroneAirframe,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "droneOperationsToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "droneOperationsDomainItems",
+      displayName: "droneOperationsDomainItems",
+      pluralDisplayName: "droneOperationsDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objDroneAirframe,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterAirframe = defineCreateObjectAction({
   objectType: objDroneAirframe,
   apiName: "register-airframe",
   displayName: "Register Airframe",
-  description: "Registers a new drone airframe into the fleet with serial number, airframe class, and initial airworthiness status.",
+  description: "Registers a new drone airframe into the fleet registry, assigning a serial number and setting initial registration status to ACTIVE.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
+    airframeModel: reqStr(),
     serialNumber: reqStr(),
-    airframeClass: reqStr(),
-    maxPayloadKg: reqDbl(),
+    registrationStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -368,13 +475,13 @@ export const actionLaunchFlightMission = defineCreateObjectAction({
   objectType: objFlightMission,
   apiName: "launch-flight-mission",
   displayName: "Launch Flight Mission",
-  description: "Transitions a planned mission to active status, assigning an airframe and initiating a flight session.",
+  description: "Initiates a flight mission by validating the execution mode digest and assigning an available airframe, transitioning the mission to active state.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    missionCode: reqStr(),
-    plannedStartAt: reqTs(),
-    plannedEndAt: reqTs(),
+    missionName: reqStr(),
+    missionType: reqStr(),
+    plannedWaypointCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -387,13 +494,13 @@ export const actionIngestTelemetryFrame = defineCreateObjectAction({
   objectType: objTelemetryFrame,
   apiName: "ingest-telemetry-frame",
   displayName: "Ingest Telemetry Frame",
-  description: "Records a single MAVLink telemetry frame from an airframe, validating sequence continuity and geofence containment.",
+  description: "Ingests a single telemetry frame from an airframe, validating frame integrity and associating it with the source airframe record.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    frameSequence: reqInt(),
-    latitudeDeg: reqDbl(),
-    longitudeDeg: reqDbl(),
+    frameSequenceNumber: reqInt(),
+    ingestionTimestamp: reqTs(),
+    altitudeMeters: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -406,32 +513,13 @@ export const actionActivateGeofenceZone = defineCreateObjectAction({
   objectType: objGeofenceZone,
   apiName: "activate-geofence-zone",
   displayName: "Activate Geofence Zone",
-  description: "Activates a geofence zone, enforcing it against all currently active missions and airframes.",
+  description: "Activates a geofence zone, enforcing flight restrictions within the defined airspace volume for all sessions in the monitored area.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     zoneName: reqStr(),
     zoneType: reqStr(),
-    centerLatDeg: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionCloseFlightSession = defineCreateObjectAction({
-  objectType: objFlightSession,
-  apiName: "close-flight-session",
-  displayName: "Close Flight Session",
-  description: "Marks a flight session as landed, computes outcome, and aggregates telemetry and breach counts.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    sessionCode: reqStr(),
-    launchedAt: reqTs(),
-    landedAt: reqTs(),
+    centerLatitude: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -444,13 +532,32 @@ export const actionCertifyOperatorStation = defineCreateObjectAction({
   objectType: objOperatorStation,
   apiName: "certify-operator-station",
   displayName: "Certify Operator Station",
-  description: "Updates an operator station's certification level and resets the on-duty flag.",
+  description: "Certifies an operator station at the specified certification level, updating the isCertified flag and recording the certification timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    operatorId: reqStr(),
     stationName: reqStr(),
     certificationLevel: reqStr(),
+    locationLatitude: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionCloseFlightSession = defineCreateObjectAction({
+  objectType: objFlightSession,
+  apiName: "close-flight-session",
+  displayName: "Close Flight Session",
+  description: "Closes an active flight session, recording the end timestamp, final battery state, and transitioning the session status to COMPLETED.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    sessionStatus: reqStr(),
+    currentAltitudeMeters: reqDbl(),
+    currentSpeedMetersPerSecond: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
