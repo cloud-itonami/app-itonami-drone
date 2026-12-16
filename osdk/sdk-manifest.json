@@ -1,18 +1,18 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-drone-v1",
   "ontologyApiName": "cloudItonamiAppItonamiDrone",
-  "ontologySha256": "a99d3d8a7c13b6a466e36441c4e211cecad64498aed1da4a934d21fdb4fe1b0a",
-  "ontologyMetadataSha256": "5510a1a34200f69045595c160ef97101aaca6442f6d72cc44a431f955ea151a2",
-  "sdkTreeSha256": "514746527608333226becdd4a3467461e85a56061cfd0533ba9767f3ee94a1d6",
-  "fileCount": 20,
+  "ontologySha256": "274bc13e963b7f60f84b0a17148d8f34bd6a259caedba030ff7a4334094e525a",
+  "ontologyMetadataSha256": "5f536d568c9c8fca8cb7e092359a6bd5313f154014ffbd08d710ab6b0c8faf31",
+  "sdkTreeSha256": "26132656577b0de77f51e29fdae9e72a7309cfd4371d71cb0942f9e8bda1cb51",
+  "fileCount": 22,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "888819a211660733450a757c205e63fda6b8fcfb4705ce7825e1823ad038b619"
+      "sha256": "7dbfb0589c88f19e59a420849bd9d25dc468ccf5658a709768cacf73f1c2e20c"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "34590dbe44a192fa327e6e7e30d1d0803658fb25ada62ede3418acbf622aa939"
+      "sha256": "4f7b6344e5c73d04368da610c551fcf4d13bb75f481eec5e973c27f3c7741d04"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,27 +20,27 @@
     },
     {
       "path": "sdk/ontology/actions/activateGeofenceZone.ts",
-      "sha256": "74335710296633f7b55f44c37ab4ff2133ab39ee001f8d50f7b0a5f2f73209a0"
+      "sha256": "ef9486c4377a1f775bc0c93a875abe31c984b18f8fc8b66d08424bb805b2ac59"
     },
     {
       "path": "sdk/ontology/actions/certifyOperatorStation.ts",
-      "sha256": "a65224ea7473306273ac92abb58de31e0c39e694a01417200a2df3a15e4c377e"
+      "sha256": "132f5179d1a8630fb5d885b20ce04baff94f3098062013b2fd36b8b0c1f53cd0"
     },
     {
       "path": "sdk/ontology/actions/closeFlightSession.ts",
-      "sha256": "d31acc3f1aee14f0806bb21fa5d4a30bf1513f457f378b8182ecd3229bbc0010"
+      "sha256": "02ffeb59a3f18dcd081cc94bf96484ca2844d0590f7d73e70bf718c09dc35309"
     },
     {
       "path": "sdk/ontology/actions/ingestTelemetryFrame.ts",
-      "sha256": "6367638f483b9e6dd3f80f4091ec93cf786fae0f71f9f194795d37bf5dfe5597"
+      "sha256": "e9386cb14e81e73be414dbc81c2d3d75f903d0ac93c866db65117af934802a84"
     },
     {
       "path": "sdk/ontology/actions/launchFlightMission.ts",
-      "sha256": "48592122472d67270f86948ac52bb9a291e8f9fbcb557bdeb379e846a8b0ee62"
+      "sha256": "438496024cdfb3d17a81afea819510d5e4e2b0cf65490c394b758f6ba58d67d6"
     },
     {
       "path": "sdk/ontology/actions/registerAirframe.ts",
-      "sha256": "ca1ba3777070495a4ac27ad8db13c9a6a69e49812ea299dfc303aae3dc2edd69"
+      "sha256": "049355ca63aa08884134c66e141e4b13bb8b57b01c6e4d7dc44dc60c0639a923"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -52,35 +52,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "721f97d8ab38f14679ba1dcb70ffba459257b25964095a34c65fb793f0b8257a"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "688b3759efdf52313b1777079a1bbd8c41d2313be0cb96d5ad51d6c40fdfaeb5"
+      "sha256": "22cc3bde8dfa5212446688ac50b74e4fe44b4dfd762e181ded7fb3b1800cf1a7"
     },
     {
       "path": "sdk/ontology/objects/DroneAirframe.ts",
-      "sha256": "e4a475c3c31f312f19200ea9ed96c50edb3c85e31a9d9afbee240b14b3c87453"
+      "sha256": "a6071c6640d7e391e17998e831f47ec7a471c3e5493a130e280e70cd3ea89d38"
     },
     {
       "path": "sdk/ontology/objects/FlightMission.ts",
-      "sha256": "ea0c142fbfe8f8e27b5a862c60105941eaeff960bac1d6161229e7b48300d68c"
+      "sha256": "9368ead12dfb05d20e6c4a05f36e78c49af8d80baa86d1027739eb262e6ffb18"
     },
     {
       "path": "sdk/ontology/objects/FlightSession.ts",
-      "sha256": "dbda7a4a250282fa9ed05df7391b9b1e1b039ba750a2d352b0f8df7e887bceb1"
+      "sha256": "e0d845225254f46d7c000b3a2cb739184ac2969305c178da6faf52153f1f712e"
     },
     {
       "path": "sdk/ontology/objects/GeofenceZone.ts",
-      "sha256": "7dacdf945ce68c0d999b5ffb95aedd41b1e7b7421679a35280823e9a190ffeb9"
+      "sha256": "c815d3636913e252cca34158a2cc29ebcf9e4a89e01d911051860dd44e244e0e"
     },
     {
       "path": "sdk/ontology/objects/OperatorStation.ts",
-      "sha256": "c5b039db1714a8c23015383e56d6a78b3231369df05fb87f24e5b6e92a6baefa"
+      "sha256": "605e69c0ddf66730d54db6610820bc62b5e571724433cc67fc3f3a313e0e7837"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "ed809dafcbfd41f255e1b693fe88813b64b44d47d30bcbd2203bde09d3a97ea4"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "a36341063e828cfa4554eac6b8e8824db7e842891145ac515dd3a48e6e4e357c"
     },
     {
       "path": "sdk/ontology/objects/TelemetryFrame.ts",
-      "sha256": "f3714da21541512d81e5fb68aa06d28171b93cdfa2ff17c2ef4f5e96a87725c0"
+      "sha256": "7b884f17526cf5af26497bfb6269d4a7ad4c06c57e8b02d346d4e4ddc821748c"
     },
     {
       "path": "sdk/ontology/queries.ts",

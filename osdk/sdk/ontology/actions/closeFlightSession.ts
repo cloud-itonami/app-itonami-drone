@@ -11,11 +11,35 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace closeFlightSession {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    batteryRemainingPercent: {
+      displayName: 'BatteryRemainingPercent';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    currentAltitudeMeters: {
+      displayName: 'CurrentAltitudeMeters';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    currentSpeedMetersPerSecond: {
+      displayName: 'CurrentSpeedMetersPerSecond';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -35,47 +59,41 @@ export namespace closeFlightSession {
       nullable: false;
       type: 'string';
     };
-    geofenceBreachCount: {
-      displayName: 'GeofenceBreachCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    landedAt: {
-      displayName: 'LandedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    launchedAt: {
-      displayName: 'LaunchedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    outcome: {
-      displayName: 'Outcome';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    sessionCode: {
-      displayName: 'SessionCode';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sessionEndTimestamp: {
+      displayName: 'SessionEndTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    sessionStartTimestamp: {
+      displayName: 'SessionStartTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    sessionStatus: {
+      displayName: 'SessionStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    telemetryFrameCount: {
-      displayName: 'TelemetryFrameCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,10 +110,18 @@ export namespace closeFlightSession {
   };
 
   /**
-   * Marks a flight session as landed, computes outcome, and aggregates telemetry and breach counts.
+   * Closes an active flight session, recording the end timestamp, final battery state, and transitioning the session status to COMPLETED.
    */
   export interface Params {
+    readonly batteryRemainingPercent?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly currentAltitudeMeters: ActionParam.PrimitiveType<'double'>;
+
+    readonly currentSpeedMetersPerSecond: ActionParam.PrimitiveType<'double'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,19 +129,17 @@ export namespace closeFlightSession {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly geofenceBreachCount?: ActionParam.PrimitiveType<'integer'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly landedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly launchedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly outcome?: ActionParam.PrimitiveType<'string'> | null;
+    readonly sessionEndTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly sessionCode: ActionParam.PrimitiveType<'string'>;
+    readonly sessionStartTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly telemetryFrameCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly sessionStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace closeFlightSession {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a flight session as landed, computes outcome, and aggregates telemetry and breach counts.
+     * Closes an active flight session, recording the end timestamp, final battery state, and transitioning the session status to COMPLETED.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: closeFlightSession.Params,
@@ -140,30 +164,33 @@ export namespace closeFlightSession {
 }
 
 /**
- * Marks a flight session as landed, computes outcome, and aggregates telemetry and breach counts.
+ * Closes an active flight session, recording the end timestamp, final battery state, and transitioning the session status to COMPLETED.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"double">} [batteryRemainingPercent]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"double">} currentAltitudeMeters
+ * @param {ActionParam.PrimitiveType<"double">} currentSpeedMetersPerSecond
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} [geofenceBreachCount]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} landedAt
- * @param {ActionParam.PrimitiveType<"timestamp">} launchedAt
- * @param {ActionParam.PrimitiveType<"string">} [outcome]
- * @param {ActionParam.PrimitiveType<"string">} sessionCode
- * @param {ActionParam.PrimitiveType<"integer">} [telemetryFrameCount]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [sessionEndTimestamp]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [sessionStartTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} sessionStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface closeFlightSession extends ActionDefinition<closeFlightSession.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'closeFlightSession';
-    description: 'Marks a flight session as landed, computes outcome, and aggregates telemetry and breach counts.';
+    description: 'Closes an active flight session, recording the end timestamp, final battery state, and transitioning the session status to COMPLETED.';
     displayName: 'Close Flight Session';
     modifiedEntities: {
       FlightSession: {

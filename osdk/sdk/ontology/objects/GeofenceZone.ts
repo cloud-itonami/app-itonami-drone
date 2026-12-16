@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FlightMission } from './FlightMission.js';
+import type { FlightSession } from './FlightSession.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,37 +17,46 @@ import type {
 
 export namespace GeofenceZone {
   export type PropertyKeys =
-    | 'centerLatDeg'
-    | 'centerLonDeg'
+    | 'canonicalTargetId'
+    | 'centerLatitude'
+    | 'centerLongitude'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
+    | 'ontologyVerificationState'
     | 'radiusMeters'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'zoneName'
     | 'zoneType';
 
   export interface Links {
-    readonly constrainedMissionRecords: $SingleLinkAccessor<FlightMission>;
+    readonly monitoringZone: $SingleLinkAccessor<FlightSession>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CenterLatDeg'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly centerLatDeg: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CenterLonDeg'
+     *   display name: 'CenterLatitude'
      */
-    readonly centerLonDeg: $PropType['double'] | undefined;
+    readonly centerLatitude: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CenterLongitude'
+     */
+    readonly centerLongitude: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +96,21 @@ export namespace GeofenceZone {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RadiusMeters'
      */
     readonly radiusMeters: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +165,7 @@ export interface GeofenceZone extends $ObjectTypeDefinition {
     strictProps: GeofenceZone.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GeofenceZone';
-    description: 'A polygonal or circular no-fly zone that constrains mission planning and triggers automatic abort if breached.';
+    description: 'A defined geographic boundary that restricts or permits drone flight operations within a specified airspace volume.';
     displayName: 'Geofence Zone';
     icon: {
       type: 'blueprint';
@@ -153,13 +174,13 @@ export interface GeofenceZone extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      constrainedMissionRecords: $ObjectMetadata.Link<FlightMission, false>;
+      monitoringZone: $ObjectMetadata.Link<FlightSession, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,15 +189,21 @@ export interface GeofenceZone extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CenterLatDeg'
+       *   display name: 'CanonicalTargetId'
        */
-      centerLatDeg: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CenterLonDeg'
+       *   display name: 'CenterLatitude'
        */
-      centerLonDeg: $PropertyDef<'double', 'nullable', 'single'>;
+      centerLatitude: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CenterLongitude'
+       */
+      centerLongitude: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,9 +243,21 @@ export interface GeofenceZone extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RadiusMeters'
        */
       radiusMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

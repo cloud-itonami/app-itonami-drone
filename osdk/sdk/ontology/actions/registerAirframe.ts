@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerAirframe {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    airframeClass: {
-      displayName: 'AirframeClass';
+    airframeModel: {
+      displayName: 'AirframeModel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    batteryCycleCount: {
-      displayName: 'BatteryCycleCount';
+    batteryCapacityMah: {
+      displayName: 'BatteryCapacityMah';
       multiplicity: false;
       nullable: true;
       type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,23 +59,35 @@ export namespace registerAirframe {
       nullable: false;
       type: 'string';
     };
-    isAirworthy: {
-      displayName: 'IsAirworthy';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    lastInspectionAt: {
-      displayName: 'LastInspectionAt';
+    lastMaintenanceTimestamp: {
+      displayName: 'LastMaintenanceTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    maxPayloadKg: {
-      displayName: 'MaxPayloadKg';
+    maxFlightAltitudeMeters: {
+      displayName: 'MaxFlightAltitudeMeters';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registrationStatus: {
+      displayName: 'RegistrationStatus';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     serialNumber: {
       displayName: 'SerialNumber';
@@ -92,12 +110,14 @@ export namespace registerAirframe {
   };
 
   /**
-   * Registers a new drone airframe into the fleet with serial number, airframe class, and initial airworthiness status.
+   * Registers a new drone airframe into the fleet registry, assigning a serial number and setting initial registration status to ACTIVE.
    */
   export interface Params {
-    readonly airframeClass: ActionParam.PrimitiveType<'string'>;
+    readonly airframeModel: ActionParam.PrimitiveType<'string'>;
 
-    readonly batteryCycleCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly batteryCapacityMah?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,11 +129,15 @@ export namespace registerAirframe {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAirworthy?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly lastMaintenanceTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly lastInspectionAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly maxFlightAltitudeMeters?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly maxPayloadKg: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registrationStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly serialNumber: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +149,7 @@ export namespace registerAirframe {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new drone airframe into the fleet with serial number, airframe class, and initial airworthiness status.
+     * Registers a new drone airframe into the fleet registry, assigning a serial number and setting initial registration status to ACTIVE.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerAirframe.Params,
@@ -140,22 +164,25 @@ export namespace registerAirframe {
 }
 
 /**
- * Registers a new drone airframe into the fleet with serial number, airframe class, and initial airworthiness status.
+ * Registers a new drone airframe into the fleet registry, assigning a serial number and setting initial registration status to ACTIVE.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} airframeClass
- * @param {ActionParam.PrimitiveType<"integer">} [batteryCycleCount]
+ * @param {ActionParam.PrimitiveType<"string">} airframeModel
+ * @param {ActionParam.PrimitiveType<"integer">} [batteryCapacityMah]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAirworthy]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastInspectionAt]
- * @param {ActionParam.PrimitiveType<"double">} maxPayloadKg
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastMaintenanceTimestamp]
+ * @param {ActionParam.PrimitiveType<"double">} [maxFlightAltitudeMeters]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} registrationStatus
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} serialNumber
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace registerAirframe {
 export interface registerAirframe extends ActionDefinition<registerAirframe.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerAirframe';
-    description: 'Registers a new drone airframe into the fleet with serial number, airframe class, and initial airworthiness status.';
+    description: 'Registers a new drone airframe into the fleet registry, assigning a serial number and setting initial registration status to ACTIVE.';
     displayName: 'Register Airframe';
     modifiedEntities: {
       DroneAirframe: {

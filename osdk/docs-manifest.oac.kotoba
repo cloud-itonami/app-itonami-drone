@@ -1,0 +1,36 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-drone
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.droneoperations.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-drone")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 4)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 2017)
+    (:md/sha256 "e5eec62c44aff5da1725d4d35e60a29ba52d649ce7018c299283e5db218bd37b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 6952)
+    (:md/sha256 "fe314bf973e1cf83da15f24beb8ed261575705ab82c45506a49fa569dead3959"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/260313-drone-agent-architecture.md")
+    (:md/role :spec)
+    (:md/bytes 4064)
+    (:md/sha256 "93e77329ee3851d1f3b8885f9263f0bc2d346899bad821b9813dc839f20f3c64"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 6060)
+    (:md/sha256 "038377dd78694c4a4f002f09e4b6c526355e4c6d112f94abe7fa21bf065bf403"))
+
+)

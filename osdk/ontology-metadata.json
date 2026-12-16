@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-geofence-zone": {
       "apiName": "activate-geofence-zone",
-      "description": "Activates a geofence zone, enforcing it against all currently active missions and airframes.",
+      "description": "Activates a geofence zone, enforcing flight restrictions within the defined airspace volume for all sessions in the monitored area.",
       "displayName": "Activate Geofence Zone",
       "operations": [
         {
@@ -11,21 +11,30 @@
         }
       ],
       "parameters": {
-        "centerLatDeg": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "centerLatitude": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "CenterLatDeg",
+          "displayName": "CenterLatitude",
           "required": true,
           "typeClasses": []
         },
-        "centerLonDeg": {
+        "centerLongitude": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "CenterLonDeg",
+          "displayName": "CenterLongitude",
           "required": false,
           "typeClasses": []
         },
@@ -127,12 +136,30 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "radiusMeters": {
           "dataType": {
             "type": "double"
           },
           "description": "",
           "displayName": "RadiusMeters",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -178,7 +205,7 @@
     },
     "certify-operator-station": {
       "apiName": "certify-operator-station",
-      "description": "Updates an operator station's certification level and resets the on-duty flag.",
+      "description": "Certifies an operator station at the specified certification level, updating the isCertified flag and recording the certification timestamp.",
       "displayName": "Certify Operator Station",
       "operations": [
         {
@@ -187,12 +214,12 @@
         }
       ],
       "parameters": {
-        "activeHours": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ActiveHours",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -203,6 +230,15 @@
           "description": "",
           "displayName": "CertificationLevel",
           "required": true,
+          "typeClasses": []
+        },
+        "certificationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CertificationTimestamp",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -294,31 +330,49 @@
             }
           }
         },
-        "isOnDuty": {
+        "isCertified": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsOnDuty",
+          "displayName": "IsCertified",
           "required": false,
           "typeClasses": []
         },
-        "lastHeartbeatAt": {
+        "locationLatitude": {
           "dataType": {
-            "type": "timestamp"
+            "type": "double"
           },
           "description": "",
-          "displayName": "LastHeartbeatAt",
+          "displayName": "LocationLatitude",
+          "required": true,
+          "typeClasses": []
+        },
+        "locationLongitude": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "LocationLongitude",
           "required": false,
           "typeClasses": []
         },
-        "operatorId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OperatorId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "stationName": {
@@ -354,7 +408,7 @@
     },
     "close-flight-session": {
       "apiName": "close-flight-session",
-      "description": "Marks a flight session as landed, computes outcome, and aggregates telemetry and breach counts.",
+      "description": "Closes an active flight session, recording the end timestamp, final battery state, and transitioning the session status to COMPLETED.",
       "displayName": "Close Flight Session",
       "operations": [
         {
@@ -363,12 +417,48 @@
         }
       ],
       "parameters": {
+        "batteryRemainingPercent": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "BatteryRemainingPercent",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "currentAltitudeMeters": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CurrentAltitudeMeters",
+          "required": true,
+          "typeClasses": []
+        },
+        "currentSpeedMetersPerSecond": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CurrentSpeedMetersPerSecond",
           "required": true,
           "typeClasses": []
         },
@@ -417,15 +507,6 @@
             }
           }
         },
-        "geofenceBreachCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "GeofenceBreachCount",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -461,49 +542,49 @@
             }
           }
         },
-        "landedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LandedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "launchedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LaunchedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "outcome": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Outcome",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "sessionCode": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SessionCode",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
-        "telemetryFrameCount": {
+        "sessionEndTimestamp": {
           "dataType": {
-            "type": "integer"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "TelemetryFrameCount",
+          "displayName": "SessionEndTimestamp",
           "required": false,
+          "typeClasses": []
+        },
+        "sessionStartTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SessionStartTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "sessionStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SessionStatus",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -530,7 +611,7 @@
     },
     "ingest-telemetry-frame": {
       "apiName": "ingest-telemetry-frame",
-      "description": "Records a single MAVLink telemetry frame from an airframe, validating sequence continuity and geofence containment.",
+      "description": "Ingests a single telemetry frame from an airframe, validating frame integrity and associating it with the source airframe record.",
       "displayName": "Ingest Telemetry Frame",
       "operations": [
         {
@@ -545,15 +626,15 @@
           },
           "description": "",
           "displayName": "AltitudeMeters",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "batteryVoltageV": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "BatteryVoltageV",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -611,12 +692,12 @@
             }
           }
         },
-        "frameSequence": {
+        "frameSequenceNumber": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "FrameSequence",
+          "displayName": "FrameSequenceNumber",
           "required": true,
           "typeClasses": []
         },
@@ -655,31 +736,49 @@
             }
           }
         },
-        "headingDeg": {
+        "headingDegrees": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "HeadingDeg",
+          "displayName": "HeadingDegrees",
           "required": false,
           "typeClasses": []
         },
-        "latitudeDeg": {
+        "ingestionTimestamp": {
           "dataType": {
-            "type": "double"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "LatitudeDeg",
+          "displayName": "IngestionTimestamp",
           "required": true,
           "typeClasses": []
         },
-        "longitudeDeg": {
+        "isFrameValid": {
           "dataType": {
-            "type": "double"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "LongitudeDeg",
-          "required": true,
+          "displayName": "IsFrameValid",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -698,6 +797,15 @@
           "description": "",
           "displayName": "ValidationDigest",
           "required": true,
+          "typeClasses": []
+        },
+        "velocityMetersPerSecond": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "VelocityMetersPerSecond",
+          "required": false,
           "typeClasses": []
         }
       },
@@ -706,7 +814,7 @@
     },
     "launch-flight-mission": {
       "apiName": "launch-flight-mission",
-      "description": "Transitions a planned mission to active status, assigning an airframe and initiating a flight session.",
+      "description": "Initiates a flight mission by validating the execution mode digest and assigning an available airframe, transitioning the mission to active state.",
       "displayName": "Launch Flight Mission",
       "operations": [
         {
@@ -715,6 +823,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -804,48 +921,66 @@
             }
           }
         },
-        "missionCode": {
+        "missionName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MissionCode",
+          "displayName": "MissionName",
           "required": true,
           "typeClasses": []
         },
-        "missionStatus": {
+        "missionStartTimestamp": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "MissionStatus",
+          "displayName": "MissionStartTimestamp",
           "required": false,
           "typeClasses": []
         },
-        "plannedEndAt": {
+        "missionType": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "PlannedEndAt",
+          "displayName": "MissionType",
           "required": true,
           "typeClasses": []
         },
-        "plannedStartAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "PlannedStartAt",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "plannedWaypointCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PlannedWaypointCount",
           "required": true,
           "typeClasses": []
         },
-        "totalDistanceKm": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "totalDistanceMeters": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "TotalDistanceKm",
+          "displayName": "TotalDistanceMeters",
           "required": false,
           "typeClasses": []
         },
@@ -866,15 +1001,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "waypointCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "WaypointCount",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.launch-flight-mission",
@@ -882,7 +1008,7 @@
     },
     "register-airframe": {
       "apiName": "register-airframe",
-      "description": "Registers a new drone airframe into the fleet with serial number, airframe class, and initial airworthiness status.",
+      "description": "Registers a new drone airframe into the fleet registry, assigning a serial number and setting initial registration status to ACTIVE.",
       "displayName": "Register Airframe",
       "operations": [
         {
@@ -891,21 +1017,30 @@
         }
       ],
       "parameters": {
-        "airframeClass": {
+        "airframeModel": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AirframeClass",
+          "displayName": "AirframeModel",
           "required": true,
           "typeClasses": []
         },
-        "batteryCycleCount": {
+        "batteryCapacityMah": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "BatteryCycleCount",
+          "displayName": "BatteryCapacityMah",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -998,31 +1133,49 @@
             }
           }
         },
-        "isAirworthy": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsAirworthy",
-          "required": false,
-          "typeClasses": []
-        },
-        "lastInspectionAt": {
+        "lastMaintenanceTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastInspectionAt",
+          "displayName": "LastMaintenanceTimestamp",
           "required": false,
           "typeClasses": []
         },
-        "maxPayloadKg": {
+        "maxFlightAltitudeMeters": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "MaxPayloadKg",
+          "displayName": "MaxFlightAltitudeMeters",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registrationStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RegistrationStatus",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "serialNumber": {
@@ -1059,117 +1212,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-drone under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "DroneAirframe": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1178,11 +1323,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "assignedMissionRecords",
+          "apiName": "assignedMission",
           "cardinality": "ONE",
-          "displayName": "assignedMissionRecords",
+          "displayName": "assignedMission",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FlightMission.assigned-to-airframe.DroneAirframe",
+          "linkTypeRid": "ri.FlightMission.assigned-airframe.DroneAirframe",
           "objectTypeApiName": "FlightMission",
           "status": "ACTIVE"
         },
@@ -1194,13 +1339,31 @@
           "linkTypeRid": "ri.TelemetryFrame.telemetry-from-airframe.DroneAirframe",
           "objectTypeApiName": "TelemetryFrame",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.drone-operations-to-repository-anchor.DroneAirframe",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.drone-operations-to-canonical-parent.DroneAirframe",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "DroneAirframe",
         "datasources": [],
-        "description": "A registered physical drone unit in the fleet, identified by serial and airframe class.",
+        "description": "A registered physical drone unit in the fleet, tracked from registration through maintenance cycles to decommission.",
         "displayName": "Drone Airframe",
         "icon": {
           "color": "#2D72D2",
@@ -1210,24 +1373,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "airframeClass": {
+          "airframeModel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AirframeClass",
-            "rid": "ri.DroneAirframe.airframeClass",
+            "displayName": "AirframeModel",
+            "rid": "ri.DroneAirframe.airframeModel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "batteryCycleCount": {
+          "batteryCapacityMah": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "BatteryCycleCount",
-            "rid": "ri.DroneAirframe.batteryCycleCount",
+            "displayName": "BatteryCapacityMah",
+            "rid": "ri.DroneAirframe.batteryCapacityMah",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DroneAirframe.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1294,36 +1469,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAirworthy": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsAirworthy",
-            "rid": "ri.DroneAirframe.isAirworthy",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastInspectionAt": {
+          "lastMaintenanceTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastInspectionAt",
-            "rid": "ri.DroneAirframe.lastInspectionAt",
+            "displayName": "LastMaintenanceTimestamp",
+            "rid": "ri.DroneAirframe.lastMaintenanceTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "maxPayloadKg": {
+          "maxFlightAltitudeMeters": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "MaxPayloadKg",
-            "rid": "ri.DroneAirframe.maxPayloadKg",
+            "displayName": "MaxFlightAltitudeMeters",
+            "rid": "ri.DroneAirframe.maxFlightAltitudeMeters",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DroneAirframe.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RegistrationStatus",
+            "rid": "ri.DroneAirframe.registrationStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DroneAirframe.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1376,7 +1575,7 @@
     "FlightMission": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1388,16 +1587,8 @@
           "apiName": "assignedMissions",
           "cardinality": "MANY",
           "displayName": "assignedMissions",
-          "linkTypeRid": "ri.FlightMission.assigned-to-airframe.DroneAirframe",
+          "linkTypeRid": "ri.FlightMission.assigned-airframe.DroneAirframe",
           "objectTypeApiName": "DroneAirframe",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "constrainingGeofences",
-          "cardinality": "MANY",
-          "displayName": "constrainingGeofences",
-          "linkTypeRid": "ri.FlightMission.constrained-by-geofence.GeofenceZone",
-          "objectTypeApiName": "GeofenceZone",
           "status": "ACTIVE"
         },
         {
@@ -1414,7 +1605,7 @@
         "aliases": [],
         "apiName": "FlightMission",
         "datasources": [],
-        "description": "A planned or executed flight mission assigned to one or more airframes, containing waypoints and operational constraints.",
+        "description": "A planned autonomous flight mission with waypoints, payload specifications, and execution mode governance.",
         "displayName": "Flight Mission",
         "icon": {
           "color": "#2D72D2",
@@ -1424,6 +1615,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FlightMission.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1484,60 +1687,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "missionCode": {
+          "missionName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MissionCode",
-            "rid": "ri.FlightMission.missionCode",
+            "displayName": "MissionName",
+            "rid": "ri.FlightMission.missionName",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "missionStatus": {
+          "missionStartTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "MissionStartTimestamp",
+            "rid": "ri.FlightMission.missionStartTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "missionType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MissionStatus",
-            "rid": "ri.FlightMission.missionStatus",
+            "displayName": "MissionType",
+            "rid": "ri.FlightMission.missionType",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "plannedEndAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "PlannedEndAt",
-            "rid": "ri.FlightMission.plannedEndAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FlightMission.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "plannedStartAt": {
+          "plannedWaypointCount": {
             "dataType": {
-              "type": "timestamp"
+              "type": "integer"
             },
-            "displayName": "PlannedStartAt",
-            "rid": "ri.FlightMission.plannedStartAt",
+            "displayName": "PlannedWaypointCount",
+            "rid": "ri.FlightMission.plannedWaypointCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalDistanceKm": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FlightMission.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalDistanceMeters": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "TotalDistanceKm",
-            "rid": "ri.FlightMission.totalDistanceKm",
+            "displayName": "TotalDistanceMeters",
+            "rid": "ri.FlightMission.totalDistanceMeters",
             "status": {
               "type": "active"
             },
@@ -1567,18 +1794,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "waypointCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "WaypointCount",
-            "rid": "ri.FlightMission.waypointCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.FlightMission",
@@ -1590,7 +1805,7 @@
     "FlightSession": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1599,11 +1814,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "operatedSessions",
+          "apiName": "managedSessions",
           "cardinality": "MANY",
-          "displayName": "operatedSessions",
+          "displayName": "managedSessions",
           "linkTypeRid": "ri.FlightSession.operated-by-station.OperatorStation",
           "objectTypeApiName": "OperatorStation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "monitoredSessions",
+          "cardinality": "MANY",
+          "displayName": "monitoredSessions",
+          "linkTypeRid": "ri.FlightSession.monitored-by-geofence.GeofenceZone",
+          "objectTypeApiName": "GeofenceZone",
           "status": "ACTIVE"
         },
         {
@@ -1619,7 +1842,7 @@
         "aliases": [],
         "apiName": "FlightSession",
         "datasources": [],
-        "description": "A runtime session binding an airframe to a mission, aggregating telemetry frames and recording session outcomes.",
+        "description": "An active or completed flight session linking a mission to a specific airframe, capturing real-time operational state.",
         "displayName": "Flight Session",
         "icon": {
           "color": "#2D72D2",
@@ -1629,12 +1852,60 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "batteryRemainingPercent": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "BatteryRemainingPercent",
+            "rid": "ri.FlightSession.batteryRemainingPercent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FlightSession.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.FlightSession.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "currentAltitudeMeters": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CurrentAltitudeMeters",
+            "rid": "ri.FlightSession.currentAltitudeMeters",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "currentSpeedMetersPerSecond": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CurrentSpeedMetersPerSecond",
+            "rid": "ri.FlightSession.currentSpeedMetersPerSecond",
             "status": {
               "type": "active"
             },
@@ -1677,18 +1948,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "geofenceBreachCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "GeofenceBreachCount",
-            "rid": "ri.FlightSession.geofenceBreachCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1701,60 +1960,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "landedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LandedAt",
-            "rid": "ri.FlightSession.landedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "launchedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LaunchedAt",
-            "rid": "ri.FlightSession.launchedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "outcome": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Outcome",
-            "rid": "ri.FlightSession.outcome",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FlightSession.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sessionCode": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SessionCode",
-            "rid": "ri.FlightSession.sessionCode",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FlightSession.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "telemetryFrameCount": {
+          "sessionEndTimestamp": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "TelemetryFrameCount",
-            "rid": "ri.FlightSession.telemetryFrameCount",
+            "displayName": "SessionEndTimestamp",
+            "rid": "ri.FlightSession.sessionEndTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionStartTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SessionStartTimestamp",
+            "rid": "ri.FlightSession.sessionStartTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SessionStatus",
+            "rid": "ri.FlightSession.sessionStatus",
             "status": {
               "type": "active"
             },
@@ -1795,7 +2054,7 @@
     "GeofenceZone": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1804,12 +2063,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "constrainedMissionRecords",
+          "apiName": "monitoringZone",
           "cardinality": "ONE",
-          "displayName": "constrainedMissionRecords",
+          "displayName": "monitoringZone",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.FlightMission.constrained-by-geofence.GeofenceZone",
-          "objectTypeApiName": "FlightMission",
+          "linkTypeRid": "ri.FlightSession.monitored-by-geofence.GeofenceZone",
+          "objectTypeApiName": "FlightSession",
           "status": "ACTIVE"
         }
       ],
@@ -1817,7 +2076,7 @@
         "aliases": [],
         "apiName": "GeofenceZone",
         "datasources": [],
-        "description": "A polygonal or circular no-fly zone that constrains mission planning and triggers automatic abort if breached.",
+        "description": "A defined geographic boundary that restricts or permits drone flight operations within a specified airspace volume.",
         "displayName": "Geofence Zone",
         "icon": {
           "color": "#2D72D2",
@@ -1827,24 +2086,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "centerLatDeg": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "CenterLatDeg",
-            "rid": "ri.GeofenceZone.centerLatDeg",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GeofenceZone.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "centerLonDeg": {
+          "centerLatitude": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "CenterLonDeg",
-            "rid": "ri.GeofenceZone.centerLonDeg",
+            "displayName": "CenterLatitude",
+            "rid": "ri.GeofenceZone.centerLatitude",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "centerLongitude": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CenterLongitude",
+            "rid": "ri.GeofenceZone.centerLongitude",
             "status": {
               "type": "active"
             },
@@ -1923,12 +2194,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GeofenceZone.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "radiusMeters": {
             "dataType": {
               "type": "double"
             },
             "displayName": "RadiusMeters",
             "rid": "ri.GeofenceZone.radiusMeters",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GeofenceZone.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1993,7 +2288,7 @@
     "OperatorStation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2015,7 +2310,7 @@
         "aliases": [],
         "apiName": "OperatorStation",
         "datasources": [],
-        "description": "A ground control station or operator profile responsible for monitoring and commanding one or more airframes.",
+        "description": "A certified ground control station from which drone operations are monitored and commanded.",
         "displayName": "Operator Station",
         "icon": {
           "color": "#2D72D2",
@@ -2025,12 +2320,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "activeHours": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ActiveHours",
-            "rid": "ri.OperatorStation.activeHours",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OperatorStation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2043,6 +2338,18 @@
             },
             "displayName": "CertificationLevel",
             "rid": "ri.OperatorStation.certificationLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "certificationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CertificationTimestamp",
+            "rid": "ri.OperatorStation.certificationTimestamp",
             "status": {
               "type": "active"
             },
@@ -2109,36 +2416,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isOnDuty": {
+          "isCertified": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsOnDuty",
-            "rid": "ri.OperatorStation.isOnDuty",
+            "displayName": "IsCertified",
+            "rid": "ri.OperatorStation.isCertified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastHeartbeatAt": {
+          "locationLatitude": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "LastHeartbeatAt",
-            "rid": "ri.OperatorStation.lastHeartbeatAt",
+            "displayName": "LocationLatitude",
+            "rid": "ri.OperatorStation.locationLatitude",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "operatorId": {
+          "locationLongitude": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "LocationLongitude",
+            "rid": "ri.OperatorStation.locationLongitude",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OperatorId",
-            "rid": "ri.OperatorStation.operatorId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OperatorStation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OperatorStation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2191,7 +2522,7 @@
     "TelemetryFrame": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2212,7 +2543,7 @@
         "aliases": [],
         "apiName": "TelemetryFrame",
         "datasources": [],
-        "description": "A single MAVLink telemetry frame ingested from an airframe during flight, carrying position, attitude, and system state.",
+        "description": "A single ingested telemetry data frame from a drone airframe, containing sensor readings and flight state snapshots.",
         "displayName": "Telemetry Frame",
         "icon": {
           "color": "#2D72D2",
@@ -2234,12 +2565,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "batteryVoltageV": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "BatteryVoltageV",
-            "rid": "ri.TelemetryFrame.batteryVoltageV",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TelemetryFrame.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2294,12 +2625,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "frameSequence": {
+          "frameSequenceNumber": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "FrameSequence",
-            "rid": "ri.TelemetryFrame.frameSequence",
+            "displayName": "FrameSequenceNumber",
+            "rid": "ri.TelemetryFrame.frameSequenceNumber",
             "status": {
               "type": "active"
             },
@@ -2318,36 +2649,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "headingDeg": {
+          "headingDegrees": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "HeadingDeg",
-            "rid": "ri.TelemetryFrame.headingDeg",
+            "displayName": "HeadingDegrees",
+            "rid": "ri.TelemetryFrame.headingDegrees",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "latitudeDeg": {
+          "ingestionTimestamp": {
             "dataType": {
-              "type": "double"
+              "type": "timestamp"
             },
-            "displayName": "LatitudeDeg",
-            "rid": "ri.TelemetryFrame.latitudeDeg",
+            "displayName": "IngestionTimestamp",
+            "rid": "ri.TelemetryFrame.ingestionTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "longitudeDeg": {
+          "isFrameValid": {
             "dataType": {
-              "type": "double"
+              "type": "boolean"
             },
-            "displayName": "LongitudeDeg",
-            "rid": "ri.TelemetryFrame.longitudeDeg",
+            "displayName": "IsFrameValid",
+            "rid": "ri.TelemetryFrame.isFrameValid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TelemetryFrame.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TelemetryFrame.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2377,6 +2732,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "velocityMetersPerSecond": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "VelocityMetersPerSecond",
+            "rid": "ri.TelemetryFrame.velocityMetersPerSecond",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.TelemetryFrame",
@@ -2384,54 +2751,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "droneOperationsGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "droneOperationsGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.drone-operations-to-repository-anchor.DroneAirframe",
+          "objectTypeApiName": "DroneAirframe",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "droneOperationsDomainItems",
+          "cardinality": "MANY",
+          "displayName": "droneOperationsDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.drone-operations-to-canonical-parent.DroneAirframe",
+          "objectTypeApiName": "DroneAirframe",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiDrone",
-    "description": "Ontology for autonomous drone fleet registry, mission planning, telemetry ingestion, geofencing, and operator dispatch across the drone.etzhayyim.com platform design.",
-    "displayName": "Drone Fleet Operations Ontology",
+    "description": "Ontology for fleet registry, mission planning, telemetry ingestion, geofencing, and operator certification across the drone.etzhayyim.com autonomous flight platform.",
+    "displayName": "Autonomous Drone Operation Platform",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-drone-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

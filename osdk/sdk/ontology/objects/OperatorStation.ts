@@ -17,16 +17,19 @@ import type {
 
 export namespace OperatorStation {
   export type PropertyKeys =
-    | 'activeHours'
+    | 'canonicalTargetId'
     | 'certificationLevel'
+    | 'certificationTimestamp'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOnDuty'
-    | 'lastHeartbeatAt'
-    | 'operatorId'
+    | 'isCertified'
+    | 'locationLatitude'
+    | 'locationLongitude'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'stationName'
     | 'updatedAt'
     | 'validationDigest';
@@ -39,15 +42,21 @@ export namespace OperatorStation {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveHours'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeHours: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CertificationLevel'
      */
     readonly certificationLevel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CertificationTimestamp'
+     */
+    readonly certificationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -81,21 +90,33 @@ export namespace OperatorStation {
     /**
      *   property status: active
      *
-     *   display name: 'IsOnDuty'
+     *   display name: 'IsCertified'
      */
-    readonly isOnDuty: $PropType['boolean'] | undefined;
+    readonly isCertified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastHeartbeatAt'
+     *   display name: 'LocationLatitude'
      */
-    readonly lastHeartbeatAt: $PropType['timestamp'] | undefined;
+    readonly locationLatitude: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'LocationLongitude'
      */
-    readonly operatorId: $PropType['string'] | undefined;
+    readonly locationLongitude: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +165,7 @@ export interface OperatorStation extends $ObjectTypeDefinition {
     strictProps: OperatorStation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'OperatorStation';
-    description: 'A ground control station or operator profile responsible for monitoring and commanding one or more airframes.';
+    description: 'A certified ground control station from which drone operations are monitored and commanded.';
     displayName: 'Operator Station';
     icon: {
       type: 'blueprint';
@@ -153,10 +174,10 @@ export interface OperatorStation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       operatingStation: $ObjectMetadata.Link<FlightSession, false>;
@@ -168,15 +189,21 @@ export interface OperatorStation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveHours'
+       *   display name: 'CanonicalTargetId'
        */
-      activeHours: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CertificationLevel'
        */
       certificationLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CertificationTimestamp'
+       */
+      certificationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,21 +237,33 @@ export interface OperatorStation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOnDuty'
+       *   display name: 'IsCertified'
        */
-      isOnDuty: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isCertified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastHeartbeatAt'
+       *   display name: 'LocationLatitude'
        */
-      lastHeartbeatAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      locationLatitude: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'LocationLongitude'
        */
-      operatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      locationLongitude: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

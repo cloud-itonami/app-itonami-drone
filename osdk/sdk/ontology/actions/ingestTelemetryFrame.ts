@@ -14,14 +14,14 @@ export namespace ingestTelemetryFrame {
     altitudeMeters: {
       displayName: 'AltitudeMeters';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'double';
     };
-    batteryVoltageV: {
-      displayName: 'BatteryVoltageV';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,8 +47,8 @@ export namespace ingestTelemetryFrame {
       nullable: false;
       type: 'string';
     };
-    frameSequence: {
-      displayName: 'FrameSequence';
+    frameSequenceNumber: {
+      displayName: 'FrameSequenceNumber';
       multiplicity: false;
       nullable: false;
       type: 'integer';
@@ -59,23 +59,35 @@ export namespace ingestTelemetryFrame {
       nullable: false;
       type: 'string';
     };
-    headingDeg: {
-      displayName: 'HeadingDeg';
+    headingDegrees: {
+      displayName: 'HeadingDegrees';
       multiplicity: false;
       nullable: true;
       type: 'double';
     };
-    latitudeDeg: {
-      displayName: 'LatitudeDeg';
+    ingestionTimestamp: {
+      displayName: 'IngestionTimestamp';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'timestamp';
     };
-    longitudeDeg: {
-      displayName: 'LongitudeDeg';
+    isFrameValid: {
+      displayName: 'IsFrameValid';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -89,15 +101,21 @@ export namespace ingestTelemetryFrame {
       nullable: false;
       type: 'string';
     };
+    velocityMetersPerSecond: {
+      displayName: 'VelocityMetersPerSecond';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
   };
 
   /**
-   * Records a single MAVLink telemetry frame from an airframe, validating sequence continuity and geofence containment.
+   * Ingests a single telemetry frame from an airframe, validating frame integrity and associating it with the source airframe record.
    */
   export interface Params {
-    readonly altitudeMeters?: ActionParam.PrimitiveType<'double'> | null;
+    readonly altitudeMeters: ActionParam.PrimitiveType<'double'>;
 
-    readonly batteryVoltageV?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,25 +125,31 @@ export namespace ingestTelemetryFrame {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly frameSequence: ActionParam.PrimitiveType<'integer'>;
+    readonly frameSequenceNumber: ActionParam.PrimitiveType<'integer'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly headingDeg?: ActionParam.PrimitiveType<'double'> | null;
+    readonly headingDegrees?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly latitudeDeg: ActionParam.PrimitiveType<'double'>;
+    readonly ingestionTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly longitudeDeg: ActionParam.PrimitiveType<'double'>;
+    readonly isFrameValid?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly velocityMetersPerSecond?: ActionParam.PrimitiveType<'double'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records a single MAVLink telemetry frame from an airframe, validating sequence continuity and geofence containment.
+     * Ingests a single telemetry frame from an airframe, validating frame integrity and associating it with the source airframe record.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: ingestTelemetryFrame.Params,
@@ -140,30 +164,33 @@ export namespace ingestTelemetryFrame {
 }
 
 /**
- * Records a single MAVLink telemetry frame from an airframe, validating sequence continuity and geofence containment.
+ * Ingests a single telemetry frame from an airframe, validating frame integrity and associating it with the source airframe record.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [altitudeMeters]
- * @param {ActionParam.PrimitiveType<"double">} [batteryVoltageV]
+ * @param {ActionParam.PrimitiveType<"double">} altitudeMeters
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} frameSequence
+ * @param {ActionParam.PrimitiveType<"integer">} frameSequenceNumber
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} [headingDeg]
- * @param {ActionParam.PrimitiveType<"double">} latitudeDeg
- * @param {ActionParam.PrimitiveType<"double">} longitudeDeg
+ * @param {ActionParam.PrimitiveType<"double">} [headingDegrees]
+ * @param {ActionParam.PrimitiveType<"timestamp">} ingestionTimestamp
+ * @param {ActionParam.PrimitiveType<"boolean">} [isFrameValid]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"double">} [velocityMetersPerSecond]
  */
 export interface ingestTelemetryFrame extends ActionDefinition<ingestTelemetryFrame.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'ingestTelemetryFrame';
-    description: 'Records a single MAVLink telemetry frame from an airframe, validating sequence continuity and geofence containment.';
+    description: 'Ingests a single telemetry frame from an airframe, validating frame integrity and associating it with the source airframe record.';
     displayName: 'Ingest Telemetry Frame';
     modifiedEntities: {
       TelemetryFrame: {
